@@ -1,0 +1,18 @@
+{
+  "figure": {
+    "name": "alpha-U",
+    "structure": "POSCAR",
+    "size_cm": [9.8, 7.2]
+  },
+  "render": {
+    "view": [1.0, 0.35, 0.25],
+    "scale": 0.22,
+    "samples": 128,
+    "replicate": [false, true, true],
+    "colors": {"U": [0.42, 0.45, 0.57]}
+  },
+  "annotate": {
+    "legend": ["U (4c)"],
+    "arrow": {"start": [0.0, 1.0, 0.75], "end": [0.0, 0.900867, 0.75], "text": "y"}
+  }
+}

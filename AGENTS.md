@@ -1,0 +1,32 @@
+# batoms-structure-figures
+
+- 项目：晶体结构图范例。Blender + Batoms 渲球与晶胞框，matplotlib 叠字母、数字、箭头、图例。
+- 两步之间用 `out/panels/<name>.json` 传正交相机投影，标注落在原子中心，改字不用重渲染。
+- 目录：`src/batoms_figure/`（config、structure、project、render、annotate）；`tests/`；`examples/`。
+- 注释与文档字符串用英文；README 用英文。
+- 只做最小实现：先用配置表达，表达不了再加代码。
+- 先写测试再写主代码；几何与配置逻辑只放在不依赖 Blender 的模块里，入口脚本只做编排。
+- 出图同时给 PNG（600 dpi）、PDF、SVG；PDF 文字保持矢量（`pdf.fonttype=42`）。
+- `examples/*/out/` 是产物，已被 `.gitignore` 忽略。
+- 新增示例必须让 README 里那两条命令原样跑通。
+- 画图来源：论文《铀的模守恒赝势与可系统改进的数值原子轨道》的三张晶体结构图。
+- 原仓库 `stillfast/obsidian-lcao_uranium-paper`（私有），原脚本目录 `04_图表数据/原始数据/batoms-20261210/`。
+- 首次提交 `0b26049`（Render the alpha, beta and gamma uranium cells with Blender + Batoms）。
+- 对应正文图3.3 α-U（原 `figure_alpha`）、图3.6 β-U（原 `figure_beta_single`）、图3.8 γ-U（原 `figure_gamma`）。
+- 原脚本：`render_panels.py`（渲染并导出投影）、`compose_annotations.py`（叠加标注）、`structure_frame.py`（结构框架）、`preview_a.py`（几何与可见性）。
+- 保留：正交相机四点探针拟合仿射投影与残差校验；透明底渲染后合成纯白；两盏 SUN 灯与 Standard 视图变换。
+- 保留：用 12 根 Emission 圆柱搭晶胞框（Batoms 的 cell 不参与渲染）。
+- 保留：轴字母取本轴晶胞矢量的远端、按球半径外推并夹到画布内。
+- 保留：晶位数字只写未被更近的球遮住的代表原子，白字加深色描边。
+- 保留：图例画在铺满整图的厘米坐标轴上，行距不随面板长宽比变化。
+- 泛化：写死的 `PANELS`（alpha/beta_cell/beta_layer0/beta_u3/gamma）改为每图一个 `figure.json`。
+- 泛化：只认 `annotated-data.json` 的三相改为任意 `ase.io.read` 结构文件（CIF、POSCAR、XYZ）。
+- 泛化：写死的 `SITE_COLOR` / `SITE_CODE` 改为 `sites` 配置（code、name、wyckoff、color、atoms）。
+- 泛化：写死的内坐标标签改为 `annotate.labels` 按分数坐标放任意文字。
+- 泛化：论文单张图的字号与尺寸改为 `figure.size_cm` 加自动排版。
+- 未搬：Wyckoff 轨道生成（原 `wyckoff_orbit`），示例只给轨道坐标本身。
+- 未搬：表3.7 框架的 y→-y 换算（原 `table_frame_atoms`），那是为了对齐论文表格写法。
+- 未搬：三面板版式（原 `figure_beta` 的 (a)(b)(c) 与旧 U-Ⅲ 投影面板）。
+- 未搬：论文专用字号、图件文件名与 `04_图表数据/图片/` 输出路径。
+- 示例数据：`examples/alpha-U`、`examples/beta-U-sites` 的晶胞常数与分数坐标取自上述论文的 `annotated-data.json`（NAO/PBE）与表3.7 参数。
+- 示例数据只取结构，不含量值结论；`examples/bcc-Fe` 是通用的 2.87 Å 体心立方铁。

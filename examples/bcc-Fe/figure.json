@@ -1,0 +1,17 @@
+{
+  "figure": {
+    "name": "bcc-Fe",
+    "structure": "POSCAR",
+    "size_cm": [8.0, 6.6]
+  },
+  "render": {
+    "view": [1.0, 0.7, 0.4],
+    "scale": 0.28,
+    "samples": 64,
+    "pixels": 1200,
+    "colors": {"Fe": [0.42, 0.45, 0.57]}
+  },
+  "annotate": {
+    "legend": ["Fe (2a)"]
+  }
+}
