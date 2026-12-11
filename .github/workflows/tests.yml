@@ -9,7 +9,8 @@ permissions:
 
 jobs:
   unittest:
-    runs-on: ubuntu-latest
+    # ubuntu-latest is 26.04, which has no Python 3.9 build yet; 24.04 has both.
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         # 3.9 is the oldest release the README claims, 3.12 a current one.
