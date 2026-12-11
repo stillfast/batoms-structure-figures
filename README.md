@@ -1,5 +1,7 @@
 # batoms-structure-figures
 
+[![tests](https://github.com/stillfast/batoms-structure-figures/actions/workflows/tests.yml/badge.svg)](https://github.com/stillfast/batoms-structure-figures/actions/workflows/tests.yml)
+
 A small, reusable example of a **two-stage** pipeline for publication-quality
 crystal structure figures:
 

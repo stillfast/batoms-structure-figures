@@ -9,6 +9,7 @@
 - 出图同时给 PNG（600 dpi）、PDF、SVG；PDF 文字保持矢量（`pdf.fonttype=42`）。
 - `examples/*/out/` 是产物，已被 `.gitignore` 忽略。
 - 新增示例必须让 README 里那两条命令原样跑通。
+- 推送后 GitHub Actions 跑 `python3 -m unittest discover -s tests`（Python 3.9 与 3.12）。
 - 画图来源：论文《铀的模守恒赝势与可系统改进的数值原子轨道》的三张晶体结构图。
 - 原仓库 `stillfast/obsidian-lcao_uranium-paper`（私有），原脚本目录 `04_图表数据/原始数据/batoms-20261210/`。
 - 首次提交 `0b26049`（Render the alpha, beta and gamma uranium cells with Blender + Batoms）。
