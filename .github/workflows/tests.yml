@@ -16,8 +16,8 @@ jobs:
         # 3.9 is the oldest release the README claims, 3.12 a current one.
         python-version: ["3.9", "3.12"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
       - name: Unit tests (standard library only)
